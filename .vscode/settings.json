@@ -1,0 +1,9 @@
+{
+    "chat.mcp.serverSampling": {
+        "rag retrieval projects/.vscode/mcp.json: doist/todoist-ai": {
+            "allowedModels": [
+                "ollama/myollama:latest"
+            ]
+        }
+    }
+}
