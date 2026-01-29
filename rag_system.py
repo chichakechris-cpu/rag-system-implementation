@@ -1,17 +1,53 @@
 import ollama, pandas as pd
 import numpy as np
+from transformers import AutoTokenizer
+import logging
+from icecream import ic
+import os
 
-df = pd.read_csv(r"C:\Users\User\Downloads\metacritic_tv_shows.csv",low_memory= False)
+logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(levelname)s - %(message)s'        
+)
+logging.info("Starting RAG system with Ollama and Nomic Embed Text model")
 
-print(df.columns.tolist())
+csv_path= r"C:\Users\User\Downloads\metacritic_tv_shows.csv"
+
+if not os.path.exists(csv_path):
+    logging.error(f"CSV file not found at path: {csv_path}")
+    exit(1)
+else:
+    logging.info(f"Loading CSV file from path: {csv_path}") 
+
+df = pd.read_csv(csv_path,low_memory= False)
+df = df.fillna("N/A")
+ic(df.shape)
+df.info()
 
 selected_columns=['title', 'seasonCount', 'releaseDate', 'description', 'genres', 'rating',  'director', 'writer', 'top_cast']
 df['document']= df[selected_columns].apply( lambda row: f"Title: {row['title']}, Description: {row['description']}, Cast: {row['top_cast']},Genre:{row['genres']},Writer:{row['writer']},Seasoncount:{row['seasonCount']},Rating:{row['rating']},ReleaseDate:{row['releaseDate']},Director:{row['director']}", axis=1)
-print(df['document'].head(15))
+
 documents= df['document'].head(15).tolist()
-embeddings = ollama.embed(model = "nomic-embed-text", input= documents)['embeddings']
+tokenizer = AutoTokenizer.from_pretrained("nomic-ai/nomic-embed-text-v1.5", trust_remote_code=True)
+batch_size= 5
+allembeddings = []
+all_tokens=[]
+logging.info(f"Starting to process {len(documents)} documents in batches of {batch_size}...")
+for i in range(0, len(documents), batch_size):
+        batch = documents[i:i+batch_size]
+        logging.info(f"Processing batch starting at index {i}...")
+        try:
+            batch_embeddings = ollama.embed(model="nomic-embed-text", input=batch)['embeddings']
+            tokens = tokenizer.encode(batch)
+            all_tokens.extend(tokens)
+            allembeddings.extend(batch_embeddings)
+        except Exception as e:
+            logging.error(f"Error processing batch starting at index {i}: {e}")
+
+embeddings = allembeddings
 query = "A show about nature and the ocean"
 
+print(f"Token count: {len(all_tokens)}")
 query_embedding = ollama.embed(model = "nomic-embed-text", input= query)['embeddings'][0]
 
 similarities = np.array([np.dot(query_embedding, emb) / (np.linalg.norm(query_embedding) * np.linalg.norm(emb)) for emb in embeddings])
