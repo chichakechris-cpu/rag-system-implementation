@@ -1,5 +1,5 @@
 import ollama
 
-response = ollama.embed(model="nomic-embed-text" ,input="hello world")   
+response = ollama.generate(model="myollama",prompt="how are you")['response']  
 
-print(response.embedding.shape)
+print(response)
