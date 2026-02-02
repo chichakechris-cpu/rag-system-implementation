@@ -516,3 +516,456 @@ A beginner should walk away knowing:
 * Beginner-first explanations
 * Explain unfamiliar concepts before using them
 * No execution, testing, or implementation
+
+# Mandatory Module Capabilities – Example Pack (10 Modules)
+
+This file is designed to be **DIRECTLY appended to a coding agent prompt**.
+
+Its role is to provide **authoritative examples** of how a module explanation MUST include a **Module Capabilities section**.
+
+These examples are **normative**: the agent should copy this structure whenever a new module appears.
+
+---
+
+## GLOBAL RULE (ENFORCED)
+
+Whenever a module is introduced for the first time, the agent MUST:
+
+1. Explain what the module is
+2. Explain the current line being used
+3. Include a section titled EXACTLY:
+
+```
+### Module Capabilities (What Else This Module Can Do)
+```
+
+4. Provide capability examples as shown below
+
+Failure to follow this structure is a prompt violation.
+
+---
+
+## Example 1: Standard Library — `math`
+
+Primary line:
+
+```python
+import math
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+math.sqrt(16)
+```
+
+Calculates the square root of a number.
+
+```python
+math.pow(2, 3)
+```
+
+Raises one number to the power of another.
+
+```python
+math.ceil(3.2)
+```
+
+Rounds a number up to the nearest integer.
+
+```python
+math.floor(3.8)
+```
+
+Rounds a number down to the nearest integer.
+
+```python
+math.pi
+```
+
+Provides the mathematical constant π.
+
+---
+
+## Example 2: Standard Library — `datetime`
+
+Primary line:
+
+```python
+from datetime import datetime
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+datetime.now()
+```
+
+Returns the current date and time.
+
+```python
+datetime.utcnow()
+```
+
+Returns the current time in UTC.
+
+```python
+datetime(2025, 1, 1)
+```
+
+Creates a specific date.
+
+```python
+datetime.strptime("2025-01-01", "%Y-%m-%d")
+```
+
+Converts text into a date object.
+
+```python
+datetime.now().strftime("%H:%M")
+```
+
+Formats time as text.
+
+---
+
+## Example 3: Standard Library — `cProfile`
+
+Primary line:
+
+```python
+import cProfile
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+cProfile.run("my_function()")
+```
+
+Profiles a single line of code.
+
+```python
+cProfile.runctx("my_function()", globals(), locals())
+```
+
+Profiles code that depends on context.
+
+```python
+profiler = cProfile.Profile()
+```
+
+Creates a reusable profiler object.
+
+```python
+profiler.runcall(my_function)
+```
+
+Profiles a specific function call.
+
+```python
+profiler.print_stats()
+```
+
+Displays profiling results.
+
+---
+
+## Example 4: Standard Library — `pstats`
+
+Primary line:
+
+```python
+import pstats
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+pstats.Stats("output.prof")
+```
+
+Loads profiling results.
+
+```python
+stats.sort_stats("time")
+```
+
+Sorts results by execution time.
+
+```python
+stats.print_stats()
+```
+
+Prints profiling statistics.
+
+```python
+stats.strip_dirs()
+```
+
+Removes directory paths from output.
+
+```python
+stats.print_callers()
+```
+
+Shows which functions called others.
+
+---
+
+## Example 5: Standard Library — `os`
+
+Primary line:
+
+```python
+import os
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+os.getcwd()
+```
+
+Returns the current working directory.
+
+```python
+os.listdir(".")
+```
+
+Lists files in a directory.
+
+```python
+os.mkdir("data")
+```
+
+Creates a directory.
+
+```python
+os.remove("file.txt")
+```
+
+Deletes a file.
+
+```python
+os.environ
+```
+
+Accesses environment variables.
+
+---
+
+## Example 6: Standard Library — `json`
+
+Primary line:
+
+```python
+import json
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+json.loads('{"a": 1}')
+```
+
+Converts JSON text into Python data.
+
+```python
+json.dumps({"a": 1})
+```
+
+Converts Python data into JSON text.
+
+```python
+json.load(file)
+```
+
+Reads JSON from a file.
+
+```python
+json.dump(data, file)
+```
+
+Writes JSON to a file.
+
+```python
+json.dumps(data, indent=2)
+```
+
+Formats JSON for readability.
+
+---
+
+## Example 7: Third-Party — `requests`
+
+Primary line:
+
+```python
+import requests
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+requests.get("https://example.com")
+```
+
+Sends an HTTP GET request.
+
+```python
+requests.post(url, data={})
+```
+
+Sends data to a server.
+
+```python
+response.status_code
+```
+
+Checks the HTTP response code.
+
+```python
+response.json()
+```
+
+Parses JSON from a response.
+
+```python
+requests.timeout
+```
+
+Controls request time limits.
+
+---
+
+## Example 8: Third-Party — `ollama`
+
+Primary line:
+
+```python
+import ollama
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+ollama.generate(model="llama3", prompt="Hi")
+```
+
+Generates text from a model.
+
+```python
+ollama.embed(model="llama3", input="Hello")
+```
+
+Creates text embeddings.
+
+```python
+ollama.chat(model="llama3", messages=[])
+```
+
+Runs a chat-style conversation.
+
+```python
+ollama.list()
+```
+
+Lists available models.
+
+```python
+ollama.pull("llama3")
+```
+
+Downloads a model.
+
+---
+
+## Example 9: Third-Party — `numpy`
+
+Primary line:
+
+```python
+import numpy as np
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+np.array([1, 2, 3])
+```
+
+Creates an array.
+
+```python
+np.mean([1, 2, 3])
+```
+
+Calculates an average.
+
+```python
+np.dot(a, b)
+```
+
+Performs vector multiplication.
+
+```python
+np.reshape(arr, (3, 1))
+```
+
+Changes array shape.
+
+```python
+np.linalg.norm(v)
+```
+
+Calculates vector magnitude.
+
+---
+
+## Example 10: Third-Party — `pandas`
+
+Primary line:
+
+```python
+import pandas as pd
+```
+
+### Module Capabilities (What Else This Module Can Do)
+
+```python
+pd.DataFrame(data)
+```
+
+Creates a table of data.
+
+```python
+df.head()
+```
+
+Shows first rows.
+
+```python
+df.describe()
+```
+
+Summarizes statistics.
+
+```python
+df.to_csv("file.csv")
+```
+
+Saves data to a file.
+
+```python
+pd.read_csv("file.csv")
+```
+
+Loads data from a file.
+
+---
+
+## END OF EXAMPLE PACK
+
+This file MUST be appended to the agent prompt to enforce module breadth explanations.
+
