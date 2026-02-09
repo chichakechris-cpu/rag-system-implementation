@@ -34,7 +34,7 @@ df = pd.read_csv(csv_path,low_memory= False)
 df = df.fillna("N/A")
 ic(df.shape)
 df.info()
-
+print("start of the core program")
 def process_document(args):
     tokenizer = AutoTokenizer.from_pretrained("nomic-ai/nomic-embed-text-v1.5", trust_remote_code=True)
     idx,doc = args
@@ -48,16 +48,90 @@ def process_document(args):
                 return idx, doc, None
 
 def process_query(query_text, doc_embeddings, documents, k):
-    query_embedding = ollama.embed(model="nomic-embed-text", input=query_text)['embeddings'][0]
-    similarities = np.array([np.dot(query_embedding, emb) / (np.linalg.norm(query_embedding) * np.linalg.norm(emb)) for emb in doc_embeddings])
-    top_indices = np.argsort(similarities)[-k:][::-1]
-    return [documents[i] for i in top_indices]
+    logging.info(f"[process_query] Starting query processing")
+    logging.info(f"[process_query] Query text: '{query_text}'")
+    logging.info(f"[process_query] Number of documents: {len(documents)}")
+    logging.info(f"[process_query] K value (top documents to retrieve): {k}")
+    
+    try:
+        logging.info(f"[process_query] Creating embedding for query using ollama...")
+        query_embedding = ollama.embed(model="nomic-embed-text", input=query_text)['embeddings'][0]
+        logging.info(f"[process_query] Query embedding created successfully. Embedding dimensions: {len(query_embedding)}")
+    except Exception as e:
+        logging.error(f"[process_query] ERROR creating query embedding: {str(e)}", exc_info=True)
+        raise
+    
+    try:
+        logging.info(f"[process_query] Computing cosine similarity scores for all documents...")
+        similarities = np.array([np.dot(query_embedding, emb) / (np.linalg.norm(query_embedding) * np.linalg.norm(emb)) for emb in doc_embeddings])
+        logging.info(f"[process_query] Similarity scores computed. Min: {similarities.min():.4f}, Max: {similarities.max():.4f}, Mean: {similarities.mean():.4f}")
+    except Exception as e:
+        logging.error(f"[process_query] ERROR computing similarities: {str(e)}", exc_info=True)
+        raise
+    
+    try:
+        logging.info(f"[process_query] Finding top {k} indices by similarity score...")
+        top_indices = np.argsort(similarities)[-k:][::-1]
+        logging.info(f"[process_query] Top indices found: {top_indices}")
+        logging.info(f"[process_query] Top similarity scores: {[similarities[i] for i in top_indices]}")
+    except Exception as e:
+        logging.error(f"[process_query] ERROR finding top indices: {str(e)}", exc_info=True)
+        raise
+    
+    try:
+        retrieved = [documents[i] for i in top_indices]
+        logging.info(f"[process_query] Successfully retrieved {len(retrieved)} documents")
+        logging.info(f"[process_query] Query processing completed successfully")
+        return retrieved
+    except Exception as e:
+        logging.error(f"[process_query] ERROR retrieving documents: {str(e)}", exc_info=True)
+        raise
 
 def calculate_metrics(retrieved_indices, founddocswithmetadata, relevant_titles, k):
-    found_titles = [doc['title'] for doc in founddocswithmetadata]
-    matches = [t for t in found_titles if any(rt.lower() in t.lower() for rt in relevant_titles)]
-    precision = len(matches) / k
-    recall = len(matches) / len(relevant_titles)
+    logging.info(f"[calculate_metrics] Starting metrics calculation")
+    logging.info(f"[calculate_metrics] K value: {k}")
+    logging.info(f"[calculate_metrics] Number of relevant titles expected: {len(relevant_titles)}")
+    logging.info(f"[calculate_metrics] Relevant titles: {relevant_titles}")
+    
+    try:
+        logging.info(f"[calculate_metrics] Extracting titles from all metadata documents...")
+        found_titles = [doc['title'] for doc in founddocswithmetadata]
+        logging.info(f"[calculate_metrics] Found {len(found_titles)} titles from metadata. First 5: {found_titles[:5]}")
+    except Exception as e:
+        logging.error(f"[calculate_metrics] ERROR extracting titles from metadata: {str(e)}", exc_info=True)
+        raise
+    
+    try:
+        logging.info(f"[calculate_metrics] Matching found titles against relevant titles...")
+        matches = [t for t in found_titles if any(rt.lower() in t.lower() for rt in relevant_titles)]
+        logging.info(f"[calculate_metrics] Number of matches found: {len(matches)}")
+        logging.info(f"[calculate_metrics] Matched titles: {matches}")
+    except Exception as e:
+        logging.error(f"[calculate_metrics] ERROR matching titles: {str(e)}", exc_info=True)
+        raise
+    
+    try:
+        logging.info(f"[calculate_metrics] Calculating Precision@{k}...")
+        precision = len(matches) / k
+        logging.info(f"[calculate_metrics] Precision@{k} = {len(matches)} / {k} = {precision:.4f}")
+    except Exception as e:
+        logging.error(f"[calculate_metrics] ERROR calculating precision: {str(e)}", exc_info=True)
+        precision = 0.0
+    
+    try:
+        logging.info(f"[calculate_metrics] Calculating Recall@{k}...")
+        if len(relevant_titles) == 0:
+            logging.warning(f"[calculate_metrics] WARNING: No relevant titles provided for recall calculation")
+            recall = 0.0
+        else:
+            recall = len(matches) / len(relevant_titles)
+            logging.info(f"[calculate_metrics] Recall@{k} = {len(matches)} / {len(relevant_titles)} = {recall:.4f}")
+    except Exception as e:
+        logging.error(f"[calculate_metrics] ERROR calculating recall: {str(e)}", exc_info=True)
+        recall = 0.0
+    
+    logging.info(f"[calculate_metrics] Final results - Precision: {precision:.4f}, Recall: {recall:.4f}, Matches: {len(matches)}")
+    logging.info(f"[calculate_metrics] Metrics calculation completed successfully")
     return precision, recall,matches,found_titles
     
 #@timer_decorator
@@ -80,9 +154,14 @@ def run_summarization_parallel(documents):
 
 logging.basicConfig(
         level=logging.INFO,
-        format='%(asctime)s - %(levelname)s - %(message)s'        
+        format='%(asctime)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.StreamHandler(),
+            logging.FileHandler('rag_system.log')
+        ]
 )
 logging.info("Starting RAG system with Ollama and Nomic Embed Text model")
+print("[STARTUP] Logging configured - output to console and rag_system.log")
 
 def preparedocs(df, limit=1000):
     docs_with_metadata = []
@@ -93,21 +172,114 @@ def preparedocs(df, limit=1000):
     return docs_with_metadata, documents
 
 metadata_docs, documents = preparedocs(df, limit=limit)
+print(f"Prepared {len(documents)} documents for embedding.")
 documents = run_summarization_parallel(documents)
-
+print("Completed document summarization and preparation.")
 doc_embeddings = ollama.embed(model="nomic-embed-text", input=documents)['embeddings']
+print("[PROGRESS] Generated embeddings for all documents.")
+logging.info("[MAIN] Successfully generated embeddings - proceeding to evaluation")
 
-with open("rag_evaluation_detailed.json", "r") as d:
-         data = json.load(d)
-         test_queries = data['queries'][:5]
-         for q in test_queries:
-            correct_titles = [doc['title'] for doc in q['relevant_documents']]
-            retrieved_docs = process_query(q['query'], doc_embeddings=doc_embeddings, documents=documents, k=top_k)
-            precision, recall, matches, found_titles = calculate_metrics(retrieved_docs, metadata_docs, correct_titles, k=top_k)
+try:
+    logging.info("[evaluation_loop] Opening and loading evaluation data from JSON file...")
+    print("[PROGRESS] Loading evaluation data from rag_evaluation_detailed.json...")
+    with open("rag_evaluation_detailed.json", "r") as d:
+        data = json.load(d)
+    logging.info("[evaluation_loop] JSON file loaded successfully")
+    print("[PROGRESS] JSON loaded successfully")
+except FileNotFoundError as e:
+    logging.error(f"[evaluation_loop] ERROR: Evaluation file not found: {str(e)}", exc_info=True)
+    print(f"[ERROR] File not found: {str(e)}")
+    raise
+except json.JSONDecodeError as e:
+    logging.error(f"[evaluation_loop] ERROR: Invalid JSON format in evaluation file: {str(e)}", exc_info=True)
+    print(f"[ERROR] Invalid JSON: {str(e)}")
+    raise
+except Exception as e:
+    logging.error(f"[evaluation_loop] ERROR loading evaluation file: {str(e)}", exc_info=True)
+    print(f"[ERROR] Unexpected error loading file: {str(e)}")
+    raise
+
+try:
+    logging.info("[evaluation_loop] Extracting first 5 queries from evaluation data...")
+    test_queries = data['queries'][:5]
+    logging.info(f"[evaluation_loop] Successfully extracted {len(test_queries)} test queries")
+    print(f"[PROGRESS] Extracted {len(test_queries)} test queries")
+except KeyError as e:
+    logging.error(f"[evaluation_loop] ERROR: 'queries' key not found in JSON data: {str(e)}", exc_info=True)
+    print(f"[ERROR] Missing 'queries' key in JSON: {str(e)}")
+    raise
+except Exception as e:
+    logging.error(f"[evaluation_loop] ERROR extracting test queries: {str(e)}", exc_info=True)
+    print(f"[ERROR] Error extracting queries: {str(e)}")
+    raise
+
+print("[PROGRESS] Starting main evaluation loop...")
+logging.info("[evaluation_loop] Starting main evaluation loop...")
+for idx, q in enumerate(test_queries, 1):
+    logging.info(f"\n[evaluation_loop] Processing Query #{idx}")
+    print(f"\n[PROCESSING] Query #{idx}/{len(test_queries)}")
+    
+    try:
+        logging.info(f"[evaluation_loop] Query #{idx}: Extracting correct/relevant titles...")
+        correct_titles = [doc['title'] for doc in q['relevant_documents']]
+        logging.info(f"[evaluation_loop] Query #{idx}: Found {len(correct_titles)} correct titles: {correct_titles}")
+    except KeyError as e:
+        logging.error(f"[evaluation_loop] Query #{idx} ERROR: Missing 'relevant_documents' or 'title' key: {str(e)}", exc_info=True)
+        print(f"[ERROR] Query #{idx}: Missing key in JSON: {str(e)}")
+        continue
+    except Exception as e:
+        logging.error(f"[evaluation_loop] Query #{idx} ERROR extracting correct titles: {str(e)}", exc_info=True)
+        print(f"[ERROR] Query #{idx}: Error extracting titles: {str(e)}")
+        continue
+    
+    try:
+        logging.info(f"[evaluation_loop] Query #{idx}: Calling process_query function...")
+        print(f"  [STEP 1/3] Retrieving top {top_k} documents...")
+        retrieved_docs = process_query(q['query'], doc_embeddings=doc_embeddings, documents=documents, k=top_k)
+        logging.info(f"[evaluation_loop] Query #{idx}: process_query returned {len(retrieved_docs)} documents")
+        print(f"  [STEP 1/3] ✓ Retrieved {len(retrieved_docs)} documents")
+    except Exception as e:
+        logging.error(f"[evaluation_loop] Query #{idx} ERROR in process_query: {str(e)}", exc_info=True)
+        print(f"[ERROR] Query #{idx}: Error in process_query: {str(e)}")
+        continue
+    
+    try:
+        logging.info(f"[evaluation_loop] Query #{idx}: Calling calculate_metrics function...")
+        print(f"  [STEP 2/3] Calculating metrics...")
+        precision, recall, matches, found_titles = calculate_metrics(retrieved_docs, metadata_docs, correct_titles, k=top_k)
+        logging.info(f"[evaluation_loop] Query #{idx}: Metrics calculated successfully - Precision: {precision:.4f}, Recall: {recall:.4f}")
+        print(f"  [STEP 2/3] ✓ Metrics calculated")
+    except Exception as e:
+        logging.error(f"[evaluation_loop] Query #{idx} ERROR in calculate_metrics: {str(e)}", exc_info=True)
+        print(f"[ERROR] Query #{idx}: Error in calculate_metrics: {str(e)}")
+        continue
+    
+    try:
+        logging.info(f"[evaluation_loop] Query #{idx}: Logging final results...")
+        print(f"  [STEP 3/3] Displaying results...")
+        logging.info(f"\n{'='*80}")
+        logging.info(f"Query #{idx}: {q['query']}")
+        logging.info(f"{'='*80}")
+        logging.info(f"Precision@{top_k}: {precision:.4f}")
+        logging.info(f"Recall@{top_k}: {recall:.4f}")
+        logging.info(f"Number of Matches: {len(matches)}")
+        logging.info(f"Correct Titles: {correct_titles}")
+        logging.info(f"Found Titles: {found_titles}")
+        logging.info(f"Matched Titles: {matches}")
+        logging.info(f"{'='*80}\n")
+        print(f"  [STEP 3/3] ✓ Results displayed")
+        logging.info(f"[evaluation_loop] Query #{idx} completed successfully")
+    except Exception as e:
+        logging.error(f"[evaluation_loop] Query #{idx} ERROR logging results: {str(e)}", exc_info=True)
+        print(f"[ERROR] Query #{idx}: Error logging results: {str(e)}")
+        continue
+
+print("\n[COMPLETE] All evaluation queries processed successfully")
+logging.info("[evaluation_loop] All evaluation queries processed successfully")
 
 long_document_indices = []
 long_document_docs = []
-run_summarization_parallel(documents)
+
 with open("long_documents.txt", "w") as f:
     f.write(f"Long documents found at indices: {long_document_indices}\n")
     f.write(f"Long documents found at indices: {long_document_docs}\n")
