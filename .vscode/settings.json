@@ -1,9 +1,5 @@
 {
-    "chat.mcp.serverSampling": {
-        "rag retrieval projects/.vscode/mcp.json: doist/todoist-ai": {
-            "allowedModels": [
-                "ollama/myollama:latest"
-            ]
-        }
+    "chat.instructionsFilesLocations": {
+        ".github/instructions/rag.instructions.md": true
     }
 }

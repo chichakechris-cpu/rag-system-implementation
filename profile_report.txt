@@ -1,0 +1,4 @@
+Mon Feb  2 21:44:25 2026    profile_results.prof
+
+         1026494 function calls (1002418 primitive calls) in 140.261 seconds
+

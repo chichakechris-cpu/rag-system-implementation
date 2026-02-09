@@ -1,0 +1,771 @@
+{
+  "dataset_info": {
+    "total_documents": 1000,
+    "total_queries": 30,
+    "purpose": "RAG system evaluation using Precision@K and Recall@K metrics",
+    "note": "Irrelevant documents are marked as 'others' - all document IDs not listed in relevant_documents are considered irrelevant"
+  },
+  "queries": [
+    {
+      "query_id": 1,
+      "query": "Find documentaries about ocean life narrated by David Attenborough",
+      "relevant_documents": [
+        {
+          "row_number": 2,
+          "doc_id": "1000358361",
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Documentary about ocean life with David Attenborough narration"
+        },
+        {
+          "row_number": 4,
+          "doc_id": "1000357720",
+          "title": "Planet Earth II",
+          "relevance_reason": "Nature documentary narrated by David Attenborough featuring various habitats"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "specific_attribute",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 2,
+      "query": "What TV shows feature Michael Peterson's murder trial?",
+      "relevant_documents": [
+        {
+          "row_number": 5,
+          "doc_id": "1000302375",
+          "title": "The Staircase",
+          "relevance_reason": "Documentary series about Michael Peterson's trial for murdering his wife"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "specific_person",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 3,
+      "query": "Shows about the Holocaust and US response during World War II",
+      "relevant_documents": [
+        {
+          "row_number": 6,
+          "doc_id": "1000366530",
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "Documentary examining United States' response to the Holocaust"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "historical_topic",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 4,
+      "query": "Crime dramas set in Baltimore based on real police work",
+      "relevant_documents": [
+        {
+          "row_number": 7,
+          "doc_id": "1000300041",
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "Reality-based police drama shot in Baltimore, based on book about Baltimore homicide unit"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "location_and_genre",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 5,
+      "query": "New Zealand comedy series about paranormal investigations",
+      "relevant_documents": [
+        {
+          "row_number": 1956,
+          "doc_id": "1000365270",
+          "title": "Wellington Paranormal",
+          "relevance_reason": "New Zealand comedy series about officers investigating paranormal cases"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "location_and_genre",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 6,
+      "query": "Animated He-Man series from Netflix with Kevin Smith",
+      "relevant_documents": [
+        {
+          "row_number": 1959,
+          "doc_id": "1000359630",
+          "title": "Masters of the Universe: Revelation",
+          "relevance_reason": "Animated He-Man series from Kevin Smith on Netflix"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "franchise_reboot",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 7,
+      "query": "FX anthology about NFL player Aaron Hernandez",
+      "relevant_documents": [
+        {
+          "row_number": 1960,
+          "doc_id": "1000367735",
+          "title": "American Sports Story: Aaron Hernandez",
+          "relevance_reason": "FX anthology series about NFL's Aaron Hernandez"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "sports_biography",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 8,
+      "query": "Comedy about three Black women in their twenties in LA by Lena Waithe",
+      "relevant_documents": [
+        {
+          "row_number": 1961,
+          "doc_id": "1000360224",
+          "title": "Twenties",
+          "relevance_reason": "Comedy by Lena Waithe about three women in their twenties in Los Angeles"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "creator_and_theme",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 9,
+      "query": "HBO documentary about Steven Spielberg's life and career",
+      "relevant_documents": [
+        {
+          "row_number": 1962,
+          "doc_id": "1000358240",
+          "title": "Spielberg",
+          "relevance_reason": "HBO documentary about director Steven Spielberg's life and career"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "documentary_subject",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 10,
+      "query": "AMC crime series based on Danish show Forbrydelsen",
+      "relevant_documents": [
+        {
+          "row_number": 1963,
+          "doc_id": "1000338776",
+          "title": "The Killing",
+          "relevance_reason": "AMC crime drama based on Danish series Forbrydelsen"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "adaptation",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 11,
+      "query": "Mixed martial arts drama set in Venice California with Frank Grillo",
+      "relevant_documents": [
+        {
+          "row_number": 1964,
+          "doc_id": "1000346942",
+          "title": "Kingdom (2014)",
+          "relevance_reason": "MMA drama set in Venice, California starring Frank Grillo"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "sport_and_location",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 12,
+      "query": "British legal drama about divorce lawyers and family firm",
+      "relevant_documents": [
+        {
+          "row_number": 1965,
+          "doc_id": "1000358903",
+          "title": "The Split",
+          "relevance_reason": "British drama about divorce attorney and family law firm"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "profession_drama",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 13,
+      "query": "Animated sci-fi comedy by Justin Roiland about aliens in America",
+      "relevant_documents": [
+        {
+          "row_number": 1966,
+          "doc_id": "1000360157",
+          "title": "Solar Opposites",
+          "relevance_reason": "Animated sitcom by Justin Roiland about aliens in middle America"
+        }
+      ],
+      "total_relevant": 1,
+      "irrelevant_documents": "others (999 documents)",
+      "query_type": "creator_and_premise",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 14,
+      "query": "What shows have a metascore above 95?",
+      "relevant_documents": [
+        {
+          "row_number": 2,
+          "doc_id": "1000358361",
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Metascore: 97"
+        },
+        {
+          "row_number": 3,
+          "doc_id": "1000359012",
+          "title": "America to Me",
+          "relevance_reason": "Metascore: 96"
+        },
+        {
+          "row_number": 4,
+          "doc_id": "1000357720",
+          "title": "Planet Earth II",
+          "relevance_reason": "Metascore: 96"
+        },
+        {
+          "row_number": 6,
+          "doc_id": "1000366530",
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "Metascore: 96"
+        }
+      ],
+      "total_relevant": 4,
+      "irrelevant_documents": "others (996 documents)",
+      "query_type": "metric_filtering",
+      "difficulty": "hard",
+      "note": "The Staircase (row 5) has metascore 95, not above 95"
+    },
+    {
+      "query_id": 15,
+      "query": "Find TV shows with only one season that are documentaries",
+      "relevant_documents": [
+        {
+          "row_number": 2,
+          "doc_id": "1000358361",
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "1 season, Documentary genre"
+        },
+        {
+          "row_number": 3,
+          "doc_id": "1000359012",
+          "title": "America to Me",
+          "relevance_reason": "1 season, Documentary genre"
+        },
+        {
+          "row_number": 4,
+          "doc_id": "1000357720",
+          "title": "Planet Earth II",
+          "relevance_reason": "1 season, Documentary genre"
+        },
+        {
+          "row_number": 5,
+          "doc_id": "1000302375",
+          "title": "The Staircase",
+          "relevance_reason": "1 season, Documentary genre (also Crime, Drama)"
+        },
+        {
+          "row_number": 6,
+          "doc_id": "1000366530",
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "1 season, Documentary genre"
+        }
+      ],
+      "total_relevant": 5,
+      "irrelevant_documents": "others (995 documents)",
+      "query_type": "multi_attribute",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 16,
+      "query": "Which shows premiered in 2017?",
+      "relevant_documents": [
+        {
+          "row_number": 2,
+          "doc_id": "1000358361",
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Release date: 2017-10-29"
+        },
+        {
+          "row_number": 1962,
+          "doc_id": "1000358240",
+          "title": "Spielberg",
+          "relevance_reason": "Release date: 2017-10-07"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "temporal",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 17,
+      "query": "Crime dramas with universal acclaim user scores",
+      "relevant_documents": [
+        {
+          "row_number": 7,
+          "doc_id": "1000300041",
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "Crime/Drama genre, userscore_sentiment: Universal acclaim"
+        },
+        {
+          "row_number": 1963,
+          "doc_id": "1000338776",
+          "title": "The Killing",
+          "relevance_reason": "Crime/Drama genre, userscore_sentiment: Universal acclaim"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "genre_and_rating",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 18,
+      "query": "Shows about murder investigations or trials",
+      "relevant_documents": [
+        {
+          "row_number": 5,
+          "doc_id": "1000302375",
+          "title": "The Staircase",
+          "relevance_reason": "Documentary about murder trial of Michael Peterson"
+        },
+        {
+          "row_number": 7,
+          "doc_id": "1000300041",
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "Police drama about homicide detectives solving murder cases"
+        },
+        {
+          "row_number": 1963,
+          "doc_id": "1000338776",
+          "title": "The Killing",
+          "relevance_reason": "Crime drama about murder investigation"
+        }
+      ],
+      "total_relevant": 3,
+      "irrelevant_documents": "others (997 documents)",
+      "query_type": "theme_based",
+      "difficulty": "hard"
+    },
+    {
+      "query_id": 19,
+      "query": "What series run for more than 5 seasons?",
+      "relevant_documents": [
+        {
+          "row_number": 7,
+          "doc_id": "1000300041",
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "7 seasons"
+        },
+        {
+          "row_number": 1966,
+          "doc_id": "1000360157",
+          "title": "Solar Opposites",
+          "relevance_reason": "6 seasons"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "duration_based",
+      "difficulty": "easy",
+      "note": "Wellington Paranormal has 4 seasons (not >5)"
+    },
+    {
+      "query_id": 20,
+      "query": "TV-MA rated dramas about real people or events",
+      "relevant_documents": [
+        {
+          "row_number": 5,
+          "doc_id": "1000302375",
+          "title": "The Staircase",
+          "relevance_reason": "TV-MA, Documentary/Drama about real murder trial"
+        },
+        {
+          "row_number": 6,
+          "doc_id": "1000366530",
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "TV-14 (NOT TV-MA) - should be excluded"
+        },
+        {
+          "row_number": 1960,
+          "doc_id": "1000367735",
+          "title": "American Sports Story: Aaron Hernandez",
+          "relevance_reason": "TV-MA, Biography/Drama about real NFL player"
+        },
+        {
+          "row_number": 1962,
+          "doc_id": "1000358240",
+          "title": "Spielberg",
+          "relevance_reason": "TV-MA, Documentary about real director"
+        }
+      ],
+      "total_relevant": 3,
+      "irrelevant_documents": "others (997 documents)",
+      "query_type": "rating_and_content",
+      "difficulty": "hard",
+      "note": "The U.S. and the Holocaust is TV-14, not TV-MA, so should not be retrieved. Only 3 documents are truly relevant."
+    },
+    {
+      "query_id": 21,
+      "query": "Shows created or produced by BBC",
+      "relevant_documents": [
+        {
+          "row_number": 2,
+          "doc_id": "1000358361",
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Produced by BBC Natural History Unit, BBC Studios, BBC Television, etc."
+        },
+        {
+          "row_number": 4,
+          "doc_id": "1000357720",
+          "title": "Planet Earth II",
+          "relevance_reason": "Produced by BBC Natural History Unit, BBC America, BBC Studios"
+        },
+        {
+          "row_number": 1965,
+          "doc_id": "1000358903",
+          "title": "The Split",
+          "relevance_reason": "Aired on BBC One"
+        }
+      ],
+      "total_relevant": 3,
+      "irrelevant_documents": "others (997 documents)",
+      "query_type": "production_company",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 22,
+      "query": "Documentaries about American social issues or history",
+      "relevant_documents": [
+        {
+          "row_number": 3,
+          "doc_id": "1000359012",
+          "title": "America to Me",
+          "relevance_reason": "Documentary about diversity and race issues at US high school"
+        },
+        {
+          "row_number": 6,
+          "doc_id": "1000366530",
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "Documentary about US response to Holocaust"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "thematic_geography",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 23,
+      "query": "Comedy series with TV-14 rating",
+      "relevant_documents": [
+        {
+          "row_number": 1956,
+          "doc_id": "1000365270",
+          "title": "Wellington Paranormal",
+          "relevance_reason": "TV-14, Comedy genre"
+        },
+        {
+          "row_number": 1961,
+          "doc_id": "1000360224",
+          "title": "Twenties",
+          "relevance_reason": "TV-14, Comedy genre"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "genre_and_rating",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 24,
+      "query": "Shows featuring voice acting or animation",
+      "relevant_documents": [
+        {
+          "row_number": 1959,
+          "doc_id": "1000359630",
+          "title": "Masters of the Universe: Revelation",
+          "relevance_reason": "Animation genre with voice actors"
+        },
+        {
+          "row_number": 1966,
+          "doc_id": "1000360157",
+          "title": "Solar Opposites",
+          "relevance_reason": "Animation genre"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "format_based",
+      "difficulty": "easy"
+    },
+    {
+      "query_id": 25,
+      "query": "Series with mixed or average user reception (50-70 userscore)",
+      "relevant_documents": [
+        {
+          "row_number": 3,
+          "doc_id": "1000359012",
+          "title": "America to Me",
+          "relevance_reason": "Userscore: 59"
+        },
+        {
+          "row_number": 6,
+          "doc_id": "1000366530",
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "Userscore: 53"
+        },
+        {
+          "row_number": 1966,
+          "doc_id": "1000360157",
+          "title": "Solar Opposites",
+          "relevance_reason": "Userscore: 66"
+        }
+      ],
+      "total_relevant": 3,
+      "irrelevant_documents": "others (997 documents)",
+      "query_type": "sentiment_range",
+      "difficulty": "hard"
+    },
+    {
+      "query_id": 26,
+      "query": "Dramas about sports or athletes",
+      "relevant_documents": [
+        {
+          "row_number": 1960,
+          "doc_id": "1000367735",
+          "title": "American Sports Story: Aaron Hernandez",
+          "relevance_reason": "Drama/Sport about NFL player"
+        },
+        {
+          "row_number": 1964,
+          "doc_id": "1000346942",
+          "title": "Kingdom (2014)",
+          "relevance_reason": "Drama/Sport about MMA fighters"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "subject_matter",
+      "difficulty": "medium"
+    },
+    {
+      "query_id": 27,
+      "query": "Shows with episodes around 25-30 minutes long",
+      "relevant_documents": [
+        {
+          "row_number": 1959,
+          "doc_id": "1000359630",
+          "title": "Masters of the Universe: Revelation",
+          "relevance_reason": "Duration: 25 minutes"
+        },
+        {
+          "row_number": 1956,
+          "doc_id": "1000365270",
+          "title": "Wellington Paranormal",
+          "relevance_reason": "Duration: 30 minutes"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "duration_specific",
+      "difficulty": "medium",
+      "note": "Solar Opposites has 22 minute episodes (outside 25-30 range)"
+    },
+    {
+      "query_id": 28,
+      "query": "Series that premiered between 2018 and 2020",
+      "relevant_documents": [
+        {
+          "row_number": 3,
+          "doc_id": "1000359012",
+          "title": "America to Me",
+          "relevance_reason": "Release date: 2018-08-26"
+        },
+        {
+          "row_number": 1956,
+          "doc_id": "1000365270",
+          "title": "Wellington Paranormal",
+          "relevance_reason": "Release date: 2018-07-11"
+        },
+        {
+          "row_number": 1965,
+          "doc_id": "1000358903",
+          "title": "The Split",
+          "relevance_reason": "Release date: 2018-04-24"
+        },
+        {
+          "row_number": 1961,
+          "doc_id": "1000360224",
+          "title": "Twenties",
+          "relevance_reason": "Release date: 2020-03-04"
+        },
+        {
+          "row_number": 1966,
+          "doc_id": "1000360157",
+          "title": "Solar Opposites",
+          "relevance_reason": "Release date: 2020-05-08"
+        }
+      ],
+      "total_relevant": 5,
+      "irrelevant_documents": "others (995 documents)",
+      "query_type": "temporal_range",
+      "difficulty": "hard",
+      "note": "Planet Earth II premiered 2016-11-06 (before range)"
+    },
+    {
+      "query_id": 29,
+      "query": "Shows with generally favorable metascores (72-80)",
+      "relevant_documents": [
+        {
+          "row_number": 1956,
+          "doc_id": "1000365270",
+          "title": "Wellington Paranormal",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1959,
+          "doc_id": "1000359630",
+          "title": "Masters of the Universe: Revelation",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1960,
+          "doc_id": "1000367735",
+          "title": "American Sports Story: Aaron Hernandez",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1961,
+          "doc_id": "1000360224",
+          "title": "Twenties",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1962,
+          "doc_id": "1000358240",
+          "title": "Spielberg",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1963,
+          "doc_id": "1000338776",
+          "title": "The Killing",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1964,
+          "doc_id": "1000346942",
+          "title": "Kingdom (2014)",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1965,
+          "doc_id": "1000358903",
+          "title": "The Split",
+          "relevance_reason": "Metascore: 72"
+        },
+        {
+          "row_number": 1966,
+          "doc_id": "1000360157",
+          "title": "Solar Opposites",
+          "relevance_reason": "Metascore: 72"
+        }
+      ],
+      "total_relevant": 9,
+      "irrelevant_documents": "others (991 documents)",
+      "query_type": "metric_range",
+      "difficulty": "hard",
+      "note": "All these shows have exactly metascore 72, which falls in the 72-80 range"
+    },
+    {
+      "query_id": 30,
+      "query": "Nature documentaries with multiple episodes about wildlife habitats",
+      "relevant_documents": [
+        {
+          "row_number": 2,
+          "doc_id": "1000358361",
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "7-part nature documentary about ocean life/habitats"
+        },
+        {
+          "row_number": 4,
+          "doc_id": "1000357720",
+          "title": "Planet Earth II",
+          "relevance_reason": "Nature documentary exploring various wildlife habitats (islands, mountains, jungles, deserts, grasslands, cities)"
+        }
+      ],
+      "total_relevant": 2,
+      "irrelevant_documents": "others (998 documents)",
+      "query_type": "specific_niche",
+      "difficulty": "medium"
+    }
+  ],
+  "evaluation_metrics": {
+    "precision_at_k": "Precision@K = (Number of relevant documents in top K results) / K",
+    "recall_at_k": "Recall@K = (Number of relevant documents in top K results) / (Total number of relevant documents for query)",
+    "recommended_k_values": [1, 3, 5, 10, 20],
+    "usage_instructions": [
+      "For each query, your RAG system should retrieve top K documents",
+      "Compare retrieved document IDs with relevant_documents list",
+      "Calculate Precision@K for each K value",
+      "Calculate Recall@K for each K value",
+      "Average metrics across all 30 queries for overall system performance"
+    ]
+  },
+  "query_difficulty_distribution": {
+    "easy": 9,
+    "medium": 14,
+    "hard": 7
+  },
+  "query_type_distribution": {
+    "specific_attribute": 1,
+    "specific_person": 1,
+    "historical_topic": 1,
+    "location_and_genre": 2,
+    "franchise_reboot": 1,
+    "sports_biography": 1,
+    "creator_and_theme": 1,
+    "documentary_subject": 1,
+    "adaptation": 1,
+    "sport_and_location": 1,
+    "profession_drama": 1,
+    "creator_and_premise": 1,
+    "metric_filtering": 2,
+    "multi_attribute": 1,
+    "temporal": 1,
+    "genre_and_rating": 2,
+    "theme_based": 1,
+    "duration_based": 1,
+    "rating_and_content": 1,
+    "production_company": 1,
+    "thematic_geography": 1,
+    "format_based": 1,
+    "sentiment_range": 1,
+    "subject_matter": 1,
+    "duration_specific": 1,
+    "temporal_range": 1,
+    "metric_range": 1,
+    "specific_niche": 1
+  }
+}
