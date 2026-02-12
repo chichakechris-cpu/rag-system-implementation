@@ -10,9 +10,20 @@ import cProfile
 import pstats
 import json
 
+# Configure logging at module level
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),  # Console output
+        logging.FileHandler('rag_system.log')  # File output
+    ]
+)
+logger = logging.getLogger(__name__)
+
 profiler = cProfile.Profile()
 profiler.enable()
-top_k = int(input("Enter the number of top documents to retrieve (K): "))
+# top_k will be determined dynamically based on each query's relevant document count
 limit = int(input("Enter the number for limit of documents for the dataframe : "))
 csv_path= r"C:\Users\User\Downloads\metacritic_tv_shows.csv"
 """def timer_decorator(func):
@@ -41,13 +52,13 @@ def process_document(args):
     token_count = len(tokenizer.encode(doc))
     if token_count > 2030:
                summary = ollama.generate(model="myollama", prompt=f"Summarize the following document in 1500 words output only the summary text — no introductory phrases (for example, Here is a summary), commentary, or metadata. Start directly with the summary. {doc}")['response']
-               logging.info(f"Document {idx} summarized (original tokens: {token_count})")
+               logger.info(f"Document {idx} summarized (original tokens: {token_count})")
                return idx, summary, doc
     else:
-                logging.info(f"Document {idx} within token limit ({token_count} tokens)")
+                logger.info(f"Document {idx} within token limit ({token_count} tokens)")
                 return idx, doc, None
 
-def process_query(query_text, doc_embeddings, documents, k):
+def process_query(query_text, doc_embeddings, documents, metadata_docs, k):
     logging.info(f"[process_query] Starting query processing")
     logging.info(f"[process_query] Query text: '{query_text}'")
     logging.info(f"[process_query] Number of documents: {len(documents)}")
@@ -79,10 +90,11 @@ def process_query(query_text, doc_embeddings, documents, k):
         raise
     
     try:
-        retrieved = [documents[i] for i in top_indices]
-        logging.info(f"[process_query] Successfully retrieved {len(retrieved)} documents")
+        retrieved_docs = [documents[i] for i in top_indices]
+        retrieved_metadata = [metadata_docs[i] for i in top_indices]
+        logging.info(f"[process_query] Successfully retrieved {len(retrieved_docs)} documents")
         logging.info(f"[process_query] Query processing completed successfully")
-        return retrieved
+        return retrieved_docs, retrieved_metadata
     except Exception as e:
         logging.error(f"[process_query] ERROR retrieving documents: {str(e)}", exc_info=True)
         raise
@@ -136,32 +148,38 @@ def calculate_metrics(retrieved_indices, founddocswithmetadata, relevant_titles,
     
 #@timer_decorator
 def run_summarization_parallel(documents):
+     long_document_indices = []
+     long_document_docs = []
+     logger.info(f"[run_summarization_parallel] Starting parallel summarization of {len(documents)} documents")
      with ThreadPoolExecutor(max_workers=5) as executor:
+          logger.info(f"[run_summarization_parallel] Created ThreadPoolExecutor with 5 max workers")
           futures = {}
           for idx, doc in enumerate(documents):
                future = executor.submit(process_document,(idx,doc))
                futures[future] = idx
+          logger.info(f"[run_summarization_parallel] Submitted {len(futures)} futures to executor")
+          
+          completed_count = 0
           for future in as_completed(futures):
                idx = futures[future]
+               logger.info(f"[run_summarization_parallel] Future {idx} completed ({completed_count + 1}/{len(futures)})")
                result = future.result()
                returned_id, doccontent, original = result
                if original is not None:
                     documents[returned_id] = doccontent
                     long_document_indices.append(idx)
                     long_document_docs.append(original)
-     return documents
+                    logger.info(f"[run_summarization_parallel] Document {returned_id} was summarized and replaced")
+               else:
+                    logger.info(f"[run_summarization_parallel] Document {returned_id} was within token limit, no changes")
+               completed_count += 1
+          
+          logger.info(f"[run_summarization_parallel] All futures completed. {len(long_document_indices)} documents were summarized")
+     return documents, long_document_indices, long_document_docs
             
 
-logging.basicConfig(
-        level=logging.INFO,
-        format='%(asctime)s - %(levelname)s - %(message)s',
-        handlers=[
-            logging.StreamHandler(),
-            logging.FileHandler('rag_system.log')
-        ]
-)
-logging.info("Starting RAG system with Ollama and Nomic Embed Text model")
-print("[STARTUP] Logging configured - output to console and rag_system.log")
+logger.info("Starting RAG system with Ollama and Nomic Embed Text model")
+logger.info("[STARTUP] Logging configured - output to console and rag_system.log")
 
 def preparedocs(df, limit=1000):
     docs_with_metadata = []
@@ -172,113 +190,113 @@ def preparedocs(df, limit=1000):
     return docs_with_metadata, documents
 
 metadata_docs, documents = preparedocs(df, limit=limit)
-print(f"Prepared {len(documents)} documents for embedding.")
-documents = run_summarization_parallel(documents)
-print("Completed document summarization and preparation.")
+logger.info(f"Prepared {len(documents)} documents for embedding.")
+documents, long_document_indices, long_document_docs = run_summarization_parallel(documents)
+logger.info("Completed document summarization and preparation.")
 doc_embeddings = ollama.embed(model="nomic-embed-text", input=documents)['embeddings']
-print("[PROGRESS] Generated embeddings for all documents.")
+logger.info("[PROGRESS] Generated embeddings for all documents.")
 logging.info("[MAIN] Successfully generated embeddings - proceeding to evaluation")
 
 try:
-    logging.info("[evaluation_loop] Opening and loading evaluation data from JSON file...")
-    print("[PROGRESS] Loading evaluation data from rag_evaluation_detailed.json...")
-    with open("rag_evaluation_detailed.json", "r") as d:
+    logger.info("[evaluation_loop] Opening and loading evaluation data from JSON file...")
+    logger.info("[PROGRESS] Loading evaluation data from rag_test_queries.json...")
+    with open("rag_test_queries.json", "r") as d:
         data = json.load(d)
-    logging.info("[evaluation_loop] JSON file loaded successfully")
-    print("[PROGRESS] JSON loaded successfully")
+    logger.info("[evaluation_loop] JSON file loaded successfully")
+    logger.info("[PROGRESS] JSON loaded successfully")
 except FileNotFoundError as e:
-    logging.error(f"[evaluation_loop] ERROR: Evaluation file not found: {str(e)}", exc_info=True)
-    print(f"[ERROR] File not found: {str(e)}")
+    logger.error(f"[evaluation_loop] ERROR: Evaluation file not found: {str(e)}", exc_info=True)
+    logger.error(f"[ERROR] File not found: {str(e)}")
     raise
 except json.JSONDecodeError as e:
-    logging.error(f"[evaluation_loop] ERROR: Invalid JSON format in evaluation file: {str(e)}", exc_info=True)
-    print(f"[ERROR] Invalid JSON: {str(e)}")
+    logger.error(f"[evaluation_loop] ERROR: Invalid JSON format in evaluation file: {str(e)}", exc_info=True)
+    logger.error(f"[ERROR] Invalid JSON: {str(e)}")
     raise
 except Exception as e:
-    logging.error(f"[evaluation_loop] ERROR loading evaluation file: {str(e)}", exc_info=True)
-    print(f"[ERROR] Unexpected error loading file: {str(e)}")
+    logger.error(f"[evaluation_loop] ERROR loading evaluation file: {str(e)}", exc_info=True)
+    logger.error(f"[ERROR] Unexpected error loading file: {str(e)}")
     raise
 
 try:
-    logging.info("[evaluation_loop] Extracting first 5 queries from evaluation data...")
+    logger.info("[evaluation_loop] Extracting first 5 queries from evaluation data...")
     test_queries = data['queries'][:5]
-    logging.info(f"[evaluation_loop] Successfully extracted {len(test_queries)} test queries")
-    print(f"[PROGRESS] Extracted {len(test_queries)} test queries")
+    logger.info(f"[evaluation_loop] Successfully extracted {len(test_queries)} test queries")
+    logger.info(f"[PROGRESS] Extracted {len(test_queries)} test queries")
 except KeyError as e:
-    logging.error(f"[evaluation_loop] ERROR: 'queries' key not found in JSON data: {str(e)}", exc_info=True)
-    print(f"[ERROR] Missing 'queries' key in JSON: {str(e)}")
+    logger.error(f"[evaluation_loop] ERROR: 'queries' key not found in JSON data: {str(e)}", exc_info=True)
+    logger.error(f"[ERROR] Missing 'queries' key in JSON: {str(e)}")
     raise
 except Exception as e:
-    logging.error(f"[evaluation_loop] ERROR extracting test queries: {str(e)}", exc_info=True)
-    print(f"[ERROR] Error extracting queries: {str(e)}")
+    logger.error(f"[evaluation_loop] ERROR extracting test queries: {str(e)}", exc_info=True)
+    logger.error(f"[ERROR] Error extracting queries: {str(e)}")
     raise
 
-print("[PROGRESS] Starting main evaluation loop...")
-logging.info("[evaluation_loop] Starting main evaluation loop...")
+logger.info("[PROGRESS] Starting main evaluation loop...")
+logger.info("[evaluation_loop] Starting main evaluation loop...")
 for idx, q in enumerate(test_queries, 1):
-    logging.info(f"\n[evaluation_loop] Processing Query #{idx}")
-    print(f"\n[PROCESSING] Query #{idx}/{len(test_queries)}")
+    logger.info(f"\n[evaluation_loop] Processing Query #{idx}")
+    logger.info(f"\n[PROCESSING] Query #{idx}/{len(test_queries)}")
     
     try:
-        logging.info(f"[evaluation_loop] Query #{idx}: Extracting correct/relevant titles...")
-        correct_titles = [doc['title'] for doc in q['relevant_documents']]
-        logging.info(f"[evaluation_loop] Query #{idx}: Found {len(correct_titles)} correct titles: {correct_titles}")
+        logger.info(f"[evaluation_loop] Query #{idx}: Extracting correct/relevant titles...")
+        correct_titles = [doc['title'] for doc in q['relevant_docs']]
+        # Determine K dynamically based on the number of relevant documents for this query
+        query_k = q['num_relevant']
+        logger.info(f"[evaluation_loop] Query #{idx}: Found {len(correct_titles)} correct titles: {correct_titles}")
+        logger.info(f"[evaluation_loop] Query #{idx}: Using K={query_k} (number of relevant documents)")
     except KeyError as e:
-        logging.error(f"[evaluation_loop] Query #{idx} ERROR: Missing 'relevant_documents' or 'title' key: {str(e)}", exc_info=True)
-        print(f"[ERROR] Query #{idx}: Missing key in JSON: {str(e)}")
+        logger.error(f"[evaluation_loop] Query #{idx} ERROR: Missing 'relevant_docs' or 'title' key: {str(e)}", exc_info=True)
+        logger.error(f"[ERROR] Query #{idx}: Missing key in JSON: {str(e)}")
         continue
     except Exception as e:
-        logging.error(f"[evaluation_loop] Query #{idx} ERROR extracting correct titles: {str(e)}", exc_info=True)
-        print(f"[ERROR] Query #{idx}: Error extracting titles: {str(e)}")
-        continue
-    
-    try:
-        logging.info(f"[evaluation_loop] Query #{idx}: Calling process_query function...")
-        print(f"  [STEP 1/3] Retrieving top {top_k} documents...")
-        retrieved_docs = process_query(q['query'], doc_embeddings=doc_embeddings, documents=documents, k=top_k)
-        logging.info(f"[evaluation_loop] Query #{idx}: process_query returned {len(retrieved_docs)} documents")
-        print(f"  [STEP 1/3] ✓ Retrieved {len(retrieved_docs)} documents")
-    except Exception as e:
-        logging.error(f"[evaluation_loop] Query #{idx} ERROR in process_query: {str(e)}", exc_info=True)
-        print(f"[ERROR] Query #{idx}: Error in process_query: {str(e)}")
+        logger.error(f"[evaluation_loop] Query #{idx} ERROR extracting correct titles: {str(e)}", exc_info=True)
+        logger.error(f"[ERROR] Query #{idx}: Error extracting titles: {str(e)}")
         continue
     
     try:
-        logging.info(f"[evaluation_loop] Query #{idx}: Calling calculate_metrics function...")
-        print(f"  [STEP 2/3] Calculating metrics...")
-        precision, recall, matches, found_titles = calculate_metrics(retrieved_docs, metadata_docs, correct_titles, k=top_k)
-        logging.info(f"[evaluation_loop] Query #{idx}: Metrics calculated successfully - Precision: {precision:.4f}, Recall: {recall:.4f}")
-        print(f"  [STEP 2/3] ✓ Metrics calculated")
+        logger.info(f"[evaluation_loop] Query #{idx}: Calling process_query function...")
+        logger.info(f"  [STEP 1/3] Retrieving top {query_k} documents...")
+        retrieved_docs,meta_docs = process_query(q['query'], doc_embeddings=doc_embeddings, documents=documents,metadata_docs=metadata_docs, k=query_k)
+        logger.info(f"[evaluation_loop] Query #{idx}: process_query returned {len(retrieved_docs)} documents")
+        logger.info(f"  [STEP 1/3] OK Retrieved {len(retrieved_docs)} documents")
     except Exception as e:
-        logging.error(f"[evaluation_loop] Query #{idx} ERROR in calculate_metrics: {str(e)}", exc_info=True)
-        print(f"[ERROR] Query #{idx}: Error in calculate_metrics: {str(e)}")
+        logger.error(f"[evaluation_loop] Query #{idx} ERROR in process_query: {str(e)}", exc_info=True)
+        logger.error(f"[ERROR] Query #{idx}: Error in process_query: {str(e)}")
         continue
     
     try:
-        logging.info(f"[evaluation_loop] Query #{idx}: Logging final results...")
-        print(f"  [STEP 3/3] Displaying results...")
-        logging.info(f"\n{'='*80}")
-        logging.info(f"Query #{idx}: {q['query']}")
-        logging.info(f"{'='*80}")
-        logging.info(f"Precision@{top_k}: {precision:.4f}")
-        logging.info(f"Recall@{top_k}: {recall:.4f}")
-        logging.info(f"Number of Matches: {len(matches)}")
-        logging.info(f"Correct Titles: {correct_titles}")
-        logging.info(f"Found Titles: {found_titles}")
-        logging.info(f"Matched Titles: {matches}")
-        logging.info(f"{'='*80}\n")
-        print(f"  [STEP 3/3] ✓ Results displayed")
-        logging.info(f"[evaluation_loop] Query #{idx} completed successfully")
+        logger.info(f"[evaluation_loop] Query #{idx}: Calling calculate_metrics function...")
+        logger.info(f"  [STEP 2/3] Calculating metrics...")
+        precision, recall, matches, found_titles = calculate_metrics(retrieved_docs, meta_docs, correct_titles, k=query_k)
+        logger.info(f"[evaluation_loop] Query #{idx}: Metrics calculated successfully - Precision: {precision:.4f}, Recall: {recall:.4f}")
+        logger.info(f"  [STEP 2/3] OK Metrics calculated")
     except Exception as e:
-        logging.error(f"[evaluation_loop] Query #{idx} ERROR logging results: {str(e)}", exc_info=True)
-        print(f"[ERROR] Query #{idx}: Error logging results: {str(e)}")
+        logger.error(f"[evaluation_loop] Query #{idx} ERROR in calculate_metrics: {str(e)}", exc_info=True)
+        logger.error(f"[ERROR] Query #{idx}: Error in calculate_metrics: {str(e)}")
+        continue
+    
+    try:
+        logger.info(f"[evaluation_loop] Query #{idx}: Logging final results...")
+        logger.info(f"  [STEP 3/3] Displaying results...")
+        logger.info(f"\n{'='*80}")
+        logger.info(f"Query #{idx}: {q['query']}")
+        logger.info(f"{'='*80}")
+        logger.info(f"Precision@{query_k}: {precision:.4f}")
+        logger.info(f"Recall@{query_k}: {recall:.4f}")
+        logger.info(f"Number of Matches: {len(matches)}")
+        logger.info(f"Correct Titles: {correct_titles}")
+        logger.info(f"Found Titles: {found_titles}")
+        logger.info(f"Matched Titles: {matches}")
+        logger.info(f"{'='*80}\n")
+        logger.info(f"  [STEP 3/3] OK Results displayed")
+        logger.info(f"[evaluation_loop] Query #{idx} completed successfully")
+    except Exception as e:
+        logger.error(f"[evaluation_loop] Query #{idx} ERROR logging results: {str(e)}", exc_info=True)
+        logger.error(f"[ERROR] Query #{idx}: Error logging results: {str(e)}")
         continue
 
-print("\n[COMPLETE] All evaluation queries processed successfully")
-logging.info("[evaluation_loop] All evaluation queries processed successfully")
-
-long_document_indices = []
-long_document_docs = []
+logger.info("\n[COMPLETE] All evaluation queries processed successfully")
+logger.info("[evaluation_loop] All evaluation queries processed successfully")
 
 with open("long_documents.txt", "w") as f:
     f.write(f"Long documents found at indices: {long_document_indices}\n")

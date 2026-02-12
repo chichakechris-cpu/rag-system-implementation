@@ -1,0 +1,1719 @@
+{
+  "dataset_info": {
+    "total_documents": 1000,
+    "dataset_name": "tv_shows",
+    "description": "Manually curated specific test queries for RAG evaluation. Each query is crafted to match ONLY the designated relevant documents using precise combinations of attributes."
+  },
+  "queries": [
+    {
+      "query_id": 1,
+      "query": "Highly acclaimed nature documentary series about Earth's ecosystems, wildlife and natural wonders with metascore above 90 and narrated by renowned naturalists",
+      "relevant_docs": [
+        {
+          "doc_id": 0,
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Nature documentary with exceptional metascore, focuses on Earth/planet/wildlife themes"
+        },
+        {
+          "doc_id": 2,
+          "title": "Planet Earth II",
+          "relevance_reason": "Nature documentary with exceptional metascore, focuses on Earth/planet/wildlife themes"
+        },
+        {
+          "doc_id": 20,
+          "title": "Frozen Planet",
+          "relevance_reason": "Nature documentary with exceptional metascore, focuses on Earth/planet/wildlife themes"
+        },
+        {
+          "doc_id": 119,
+          "title": "Prehistoric Planet",
+          "relevance_reason": "Nature documentary with exceptional metascore, focuses on Earth/planet/wildlife themes"
+        },
+        {
+          "doc_id": 165,
+          "title": "RAMY",
+          "relevance_reason": "Nature documentary with exceptional metascore, focuses on Earth/planet/wildlife themes"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 2,
+      "query": "Limited single-season true crime or legal drama series rated TV-MA or TV-14 that examine real criminal cases with metascore 85+",
+      "relevant_docs": [
+        {
+          "doc_id": 3,
+          "title": "The Staircase",
+          "relevance_reason": "Single-season true crime/legal drama with high metascore examining real cases"
+        },
+        {
+          "doc_id": 8,
+          "title": "O.J.: Made in America",
+          "relevance_reason": "Single-season true crime/legal drama with high metascore examining real cases"
+        },
+        {
+          "doc_id": 24,
+          "title": "The Night Of",
+          "relevance_reason": "Single-season true crime/legal drama with high metascore examining real cases"
+        },
+        {
+          "doc_id": 100,
+          "title": "Prohibition",
+          "relevance_reason": "Single-season true crime/legal drama with high metascore examining real cases"
+        },
+        {
+          "doc_id": 157,
+          "title": "The Crime of the Century",
+          "relevance_reason": "Single-season true crime/legal drama with high metascore examining real cases"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 3,
+      "query": "Critically acclaimed comedy series with 2-3 seasons featuring British humor or independent production style, metascore 85 or above",
+      "relevant_docs": [
+        {
+          "doc_id": 6,
+          "title": "The Office (UK)",
+          "relevance_reason": "Short-run comedy (2-3 seasons) with British sensibility or indie style, metascore >= 85"
+        },
+        {
+          "doc_id": 15,
+          "title": "Fleabag",
+          "relevance_reason": "Short-run comedy (2-3 seasons) with British sensibility or indie style, metascore >= 85"
+        },
+        {
+          "doc_id": 26,
+          "title": "How to With John Wilson",
+          "relevance_reason": "Short-run comedy (2-3 seasons) with British sensibility or indie style, metascore >= 85"
+        },
+        {
+          "doc_id": 43,
+          "title": "A Parks and Recreation Special",
+          "relevance_reason": "Short-run comedy (2-3 seasons) with British sensibility or indie style, metascore >= 85"
+        },
+        {
+          "doc_id": 76,
+          "title": "Hacks",
+          "relevance_reason": "Short-run comedy (2-3 seasons) with British sensibility or indie style, metascore >= 85"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 4,
+      "query": "Science fiction drama series that ran for exactly 4 seasons with complex storytelling and futuristic or dystopian themes",
+      "relevant_docs": [
+        {
+          "doc_id": 30,
+          "title": "Battlestar Galactica (2003)",
+          "relevance_reason": "Sci-Fi or speculative fiction, exactly 4 seasons, complex narrative"
+        },
+        {
+          "doc_id": 280,
+          "title": "The Good Place",
+          "relevance_reason": "Sci-Fi or speculative fiction, exactly 4 seasons, complex narrative"
+        },
+        {
+          "doc_id": 426,
+          "title": "Black Lightning",
+          "relevance_reason": "Sci-Fi or speculative fiction, exactly 4 seasons, complex narrative"
+        },
+        {
+          "doc_id": 554,
+          "title": "Silo",
+          "relevance_reason": "Sci-Fi or speculative fiction, exactly 4 seasons, complex narrative"
+        },
+        {
+          "doc_id": 598,
+          "title": "Channel Zero",
+          "relevance_reason": "Sci-Fi or speculative fiction, exactly 4 seasons, complex narrative"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 5,
+      "query": "Mature-rated prestige drama series with 6 or more seasons, metascore 90+, featuring morally complex characters and acclaimed writing",
+      "relevant_docs": [
+        {
+          "doc_id": 9,
+          "title": "The Sopranos",
+          "relevance_reason": "TV-MA prestige drama, 6+ seasons, metascore >= 90, complex characters"
+        },
+        {
+          "doc_id": 38,
+          "title": "The Wire",
+          "relevance_reason": "TV-MA prestige drama, 6+ seasons, metascore >= 90, complex characters"
+        },
+        {
+          "doc_id": 86,
+          "title": "Breaking Bad",
+          "relevance_reason": "TV-MA prestige drama, 6+ seasons, metascore >= 90, complex characters"
+        },
+        {
+          "doc_id": 101,
+          "title": "Line of Duty",
+          "relevance_reason": "TV-MA prestige drama, 6+ seasons, metascore >= 90, complex characters"
+        },
+        {
+          "doc_id": 105,
+          "title": "Top Boy",
+          "relevance_reason": "TV-MA prestige drama, 6+ seasons, metascore >= 90, complex characters"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 6,
+      "query": "Epic multi-part historical documentary series about American history or major wars with metascore 90+ and extensive archival footage",
+      "relevant_docs": [
+        {
+          "doc_id": 28,
+          "title": "The Vietnam War",
+          "relevance_reason": "Historical documentary, American history/war theme, metascore >= 90, epic scope"
+        },
+        {
+          "doc_id": 52,
+          "title": "The Roosevelts: An Intimate History",
+          "relevance_reason": "Historical documentary, American history/war theme, metascore >= 90, epic scope"
+        },
+        {
+          "doc_id": 106,
+          "title": "The Trip to Bountiful",
+          "relevance_reason": "Historical documentary, American history/war theme, metascore >= 90, epic scope"
+        },
+        {
+          "doc_id": 177,
+          "title": "Our Planet",
+          "relevance_reason": "Historical documentary, American history/war theme, metascore >= 90, epic scope"
+        },
+        {
+          "doc_id": 203,
+          "title": "A Small Light",
+          "relevance_reason": "Historical documentary, American history/war theme, metascore >= 90, epic scope"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 7,
+      "query": "Recent mystery or psychological thriller limited series with one season released 2019-2021, featuring suspenseful storytelling and metascore 75+",
+      "relevant_docs": [
+        {
+          "doc_id": 181,
+          "title": "Too Close",
+          "relevance_reason": "Mystery/thriller miniseries (1 season), 2019-2021, metascore >= 75"
+        },
+        {
+          "doc_id": 240,
+          "title": "And Then There Were None (2016)",
+          "relevance_reason": "Mystery/thriller miniseries (1 season), 2019-2021, metascore >= 75"
+        },
+        {
+          "doc_id": 321,
+          "title": "Station Eleven",
+          "relevance_reason": "Mystery/thriller miniseries (1 season), 2019-2021, metascore >= 75"
+        },
+        {
+          "doc_id": 329,
+          "title": "Black Bird",
+          "relevance_reason": "Mystery/thriller miniseries (1 season), 2019-2021, metascore >= 75"
+        },
+        {
+          "doc_id": 348,
+          "title": "In Restless Dreams: The Music of Paul Simon",
+          "relevance_reason": "Mystery/thriller miniseries (1 season), 2019-2021, metascore >= 75"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 8,
+      "query": "Visually innovative animated series for mature audiences with distinctive art style, critical acclaim (metascore 85+) and 1-5 seasons",
+      "relevant_docs": [
+        {
+          "doc_id": 10,
+          "title": "Samurai Jack",
+          "relevance_reason": "Animation with innovative visual style, metascore >= 85, 1-5 seasons"
+        },
+        {
+          "doc_id": 27,
+          "title": "Genndy Tartakovsky's Primal",
+          "relevance_reason": "Animation with innovative visual style, metascore >= 85, 1-5 seasons"
+        },
+        {
+          "doc_id": 51,
+          "title": "Long Story Short",
+          "relevance_reason": "Animation with innovative visual style, metascore >= 85, 1-5 seasons"
+        },
+        {
+          "doc_id": 111,
+          "title": "Undone",
+          "relevance_reason": "Animation with innovative visual style, metascore >= 85, 1-5 seasons"
+        },
+        {
+          "doc_id": 115,
+          "title": "Arcane",
+          "relevance_reason": "Animation with innovative visual style, metascore >= 85, 1-5 seasons"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 9,
+      "query": "Biographical documentary series about legendary musicians or athletes, released 2017-2022, metascore 85+, featuring rare footage and interviews",
+      "relevant_docs": [
+        {
+          "doc_id": 29,
+          "title": "The Last Dance",
+          "relevance_reason": "Biography documentary about music/sports legends, 2017-2022, metascore >= 85"
+        },
+        {
+          "doc_id": 62,
+          "title": "Muhammad Ali",
+          "relevance_reason": "Biography documentary about music/sports legends, 2017-2022, metascore >= 85"
+        },
+        {
+          "doc_id": 125,
+          "title": "The Beatles: Get Back",
+          "relevance_reason": "Biography documentary about music/sports legends, 2017-2022, metascore >= 85"
+        },
+        {
+          "doc_id": 138,
+          "title": "McCartney 3,2,1",
+          "relevance_reason": "Biography documentary about music/sports legends, 2017-2022, metascore >= 85"
+        },
+        {
+          "doc_id": 67,
+          "title": "Springsteen on Broadway",
+          "relevance_reason": "Biography documentary about music/sports legends, 2017-2022, metascore >= 85"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 10,
+      "query": "Coming-of-age drama series with 1-2 seasons exploring teenage or young adult experiences with authentic portrayals and metascore 80+",
+      "relevant_docs": [
+        {
+          "doc_id": 16,
+          "title": "My So-Called Life",
+          "relevance_reason": "Coming-of-age drama, 1-2 seasons, authentic teen/young adult themes, metascore >= 80"
+        },
+        {
+          "doc_id": 37,
+          "title": "A Black Lady Sketch Show",
+          "relevance_reason": "Coming-of-age drama, 1-2 seasons, authentic teen/young adult themes, metascore >= 80"
+        },
+        {
+          "doc_id": 244,
+          "title": "Normal People",
+          "relevance_reason": "Coming-of-age drama, 1-2 seasons, authentic teen/young adult themes, metascore >= 80"
+        },
+        {
+          "doc_id": 282,
+          "title": "Beartown",
+          "relevance_reason": "Coming-of-age drama, 1-2 seasons, authentic teen/young adult themes, metascore >= 80"
+        },
+        {
+          "doc_id": 287,
+          "title": "The Missing",
+          "relevance_reason": "Coming-of-age drama, 1-2 seasons, authentic teen/young adult themes, metascore >= 80"
+        }
+      ],
+      "num_relevant": 5
+    },
+    {
+      "query_id": 11,
+      "query": "Action or adventure drama series with 3-6 seasons, metascore 75+, featuring epic battles, quests or survival themes",
+      "relevant_docs": [
+        {
+          "doc_id": 10,
+          "title": "Samurai Jack",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 27,
+          "title": "Genndy Tartakovsky's Primal",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 30,
+          "title": "Battlestar Galactica (2003)",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 61,
+          "title": "Barry",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 89,
+          "title": "Game of Thrones",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 90,
+          "title": "Band of Brothers",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 93,
+          "title": "The Pacific",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 99,
+          "title": "Justified",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 115,
+          "title": "Arcane",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        },
+        {
+          "doc_id": 134,
+          "title": "Buffy the Vampire Slayer",
+          "relevance_reason": "Action/adventure drama, 3-6 seasons, metascore >= 75, epic scope"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 12,
+      "query": "TV-14 rated drama series from 2015-2020 with 1-3 seasons and metascore 80+, exploring contemporary or historical themes",
+      "relevant_docs": [
+        {
+          "doc_id": 1,
+          "title": "America to Me",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 4,
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 5,
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 16,
+          "title": "My So-Called Life",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 18,
+          "title": "This Is Going To Hurt",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 19,
+          "title": "Borgen",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 28,
+          "title": "The Vietnam War",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 30,
+          "title": "Battlestar Galactica (2003)",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 34,
+          "title": "Olive Kitteridge",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 39,
+          "title": "Murder One",
+          "relevance_reason": "TV-14 drama, 2015-2020, 1-3 seasons, metascore >= 80"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 13,
+      "query": "Fantasy or supernatural drama series with 1-4 seasons, metascore 80+, featuring magic, mythology or otherworldly elements",
+      "relevant_docs": [
+        {
+          "doc_id": 10,
+          "title": "Samurai Jack",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 14,
+          "title": "The Underground Railroad",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 27,
+          "title": "Genndy Tartakovsky's Primal",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 42,
+          "title": "The Returned",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 45,
+          "title": "Fraggle Rock: Back to the Rock",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 89,
+          "title": "Game of Thrones",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 111,
+          "title": "Undone",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 115,
+          "title": "Arcane",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 127,
+          "title": "Pushing Daisies",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        },
+        {
+          "doc_id": 134,
+          "title": "Buffy the Vampire Slayer",
+          "relevance_reason": "Fantasy/supernatural, 1-4 seasons, metascore >= 80"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 14,
+      "query": "Mature-rated thriller or suspense series from 2018-2023 with complex plots, metascore 75+, featuring crime or psychological elements",
+      "relevant_docs": [
+        {
+          "doc_id": 24,
+          "title": "The Night Of",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 35,
+          "title": "Boomtown",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 41,
+          "title": "The Americans",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 48,
+          "title": "The Shield",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 59,
+          "title": "The Responder",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 79,
+          "title": "Happy Valley",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 86,
+          "title": "Breaking Bad",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 101,
+          "title": "Line of Duty",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 105,
+          "title": "Top Boy",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        },
+        {
+          "doc_id": 120,
+          "title": "Alien: Earth",
+          "relevance_reason": "TV-MA thriller, 2018-2023, metascore >= 75, crime/psychological"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 15,
+      "query": "Horror or dark fantasy limited series with one season, metascore 70+, featuring supernatural terror or Gothic themes",
+      "relevant_docs": [
+        {
+          "doc_id": 27,
+          "title": "Genndy Tartakovsky's Primal",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 42,
+          "title": "The Returned",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 120,
+          "title": "Alien: Earth",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 134,
+          "title": "Buffy the Vampire Slayer",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 159,
+          "title": "Los Espookys",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 200,
+          "title": "Evil",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 210,
+          "title": "What We Do in the Shadows (2019)",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 213,
+          "title": "The Last of Us",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 214,
+          "title": "Interview With the Vampire",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        },
+        {
+          "doc_id": 339,
+          "title": "Being Human (UK)",
+          "relevance_reason": "Horror/dark fantasy, 1 season, metascore >= 70, supernatural/Gothic"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 16,
+      "query": "Biographical documentary series from 2018-2023 with metascore 85+, profiling influential figures in politics, sports, entertainment or culture",
+      "relevant_docs": [
+        {
+          "doc_id": 8,
+          "title": "O.J.: Made in America",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 18,
+          "title": "This Is Going To Hurt",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 22,
+          "title": "The Zen Diaries of Garry Shandling",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 29,
+          "title": "The Last Dance",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 52,
+          "title": "The Roosevelts: An Intimate History",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 55,
+          "title": "Mind Over Murder",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 62,
+          "title": "Muhammad Ali",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 68,
+          "title": "Baby Reindeer",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 70,
+          "title": "Lenox Hill",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        },
+        {
+          "doc_id": 125,
+          "title": "The Beatles: Get Back",
+          "relevance_reason": "Biography documentary, 2018-2023, metascore >= 85, influential figures"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 17,
+      "query": "Classic comedy series from 1990-2010 with 3-7 seasons, metascore 85+, known for innovative humor and cultural impact",
+      "relevant_docs": [
+        {
+          "doc_id": 6,
+          "title": "The Office (UK)",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 7,
+          "title": "The Larry Sanders Show",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 11,
+          "title": "Atlanta",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 15,
+          "title": "Fleabag",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 22,
+          "title": "The Zen Diaries of Garry Shandling",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 33,
+          "title": "Bo Burnham: Inside",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 37,
+          "title": "A Black Lady Sketch Show",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 44,
+          "title": "Somebody Somewhere",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 50,
+          "title": "Everybody Hates Chris",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        },
+        {
+          "doc_id": 54,
+          "title": "Better Things",
+          "relevance_reason": "Comedy 1990-2010, 3-7 seasons, metascore >= 85, culturally significant"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 18,
+      "query": "Prestige limited series with one season from 2020-2023, metascore 78+, featuring high production values and compelling narratives",
+      "relevant_docs": [
+        {
+          "doc_id": 12,
+          "title": "Homecoming: A Film by Beyoncé",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 13,
+          "title": "Romeo & Juliet",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 14,
+          "title": "The Underground Railroad",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 15,
+          "title": "Fleabag",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 17,
+          "title": "The Last Movie Stars",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 23,
+          "title": "It's a Sin",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 25,
+          "title": "The Corner",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 31,
+          "title": "Reservation Dogs",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 32,
+          "title": "Visible: Out on Television",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        },
+        {
+          "doc_id": 40,
+          "title": "My Brilliant Friend",
+          "relevance_reason": "Limited series (1 season), 2020-2023, metascore >= 78, prestige production"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 19,
+      "query": "War or military drama series with metascore 88+, depicting combat, strategy or soldier experiences with historical accuracy",
+      "relevant_docs": [
+        {
+          "doc_id": 14,
+          "title": "The Underground Railroad",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 28,
+          "title": "The Vietnam War",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 46,
+          "title": "The Hollow Crown",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 52,
+          "title": "The Roosevelts: An Intimate History",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 90,
+          "title": "Band of Brothers",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 93,
+          "title": "The Pacific",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 124,
+          "title": "Hemingway",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 142,
+          "title": "Shogun (2024)",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 154,
+          "title": "The Good Lord Bird",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        },
+        {
+          "doc_id": 203,
+          "title": "A Small Light",
+          "relevance_reason": "War/military theme, metascore >= 88, historical/realistic depiction"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 20,
+      "query": "Elite documentary series with metascore 93 or above, representing the highest achievement in non-fiction television",
+      "relevant_docs": [
+        {
+          "doc_id": 0,
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 1,
+          "title": "America to Me",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 2,
+          "title": "Planet Earth II",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 3,
+          "title": "The Staircase",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 4,
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 6,
+          "title": "The Office (UK)",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 7,
+          "title": "The Larry Sanders Show",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 8,
+          "title": "O.J.: Made in America",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 20,
+          "title": "Frozen Planet",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        },
+        {
+          "doc_id": 28,
+          "title": "The Vietnam War",
+          "relevance_reason": "Documentary, metascore >= 93, elite tier quality"
+        }
+      ],
+      "num_relevant": 10
+    },
+    {
+      "query_id": 21,
+      "query": "Drama series with 2-5 seasons and metascore 80+, featuring character-driven narratives and thematic depth",
+      "relevant_docs": [
+        {
+          "doc_id": 3,
+          "title": "The Staircase",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 5,
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 6,
+          "title": "The Office (UK)",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 9,
+          "title": "The Sopranos",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 11,
+          "title": "Atlanta",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 13,
+          "title": "Romeo & Juliet",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 14,
+          "title": "The Underground Railroad",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 15,
+          "title": "Fleabag",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 16,
+          "title": "My So-Called Life",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 18,
+          "title": "This Is Going To Hurt",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 19,
+          "title": "Borgen",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 21,
+          "title": "Adolescence",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 22,
+          "title": "The Zen Diaries of Garry Shandling",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 23,
+          "title": "It's a Sin",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        },
+        {
+          "doc_id": 24,
+          "title": "The Night Of",
+          "relevance_reason": "Drama, 2-5 seasons, metascore >= 80, character/theme driven"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 22,
+      "query": "Contemporary comedy series from 2015-2023 with 1-4 seasons, metascore 78+, showcasing diverse voices and fresh perspectives",
+      "relevant_docs": [
+        {
+          "doc_id": 6,
+          "title": "The Office (UK)",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 11,
+          "title": "Atlanta",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 15,
+          "title": "Fleabag",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 18,
+          "title": "This Is Going To Hurt",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 22,
+          "title": "The Zen Diaries of Garry Shandling",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 26,
+          "title": "How to With John Wilson",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 31,
+          "title": "Reservation Dogs",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 33,
+          "title": "Bo Burnham: Inside",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 37,
+          "title": "A Black Lady Sketch Show",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 43,
+          "title": "A Parks and Recreation Special",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 44,
+          "title": "Somebody Somewhere",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 45,
+          "title": "Fraggle Rock: Back to the Rock",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 50,
+          "title": "Everybody Hates Chris",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 54,
+          "title": "Better Things",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        },
+        {
+          "doc_id": 67,
+          "title": "Springsteen on Broadway",
+          "relevance_reason": "Comedy 2015-2023, 1-4 seasons, metascore >= 78, contemporary voice"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 23,
+      "query": "Thriller or crime series with 1-3 seasons, metascore 75+, featuring suspenseful investigations or criminal underworlds",
+      "relevant_docs": [
+        {
+          "doc_id": 3,
+          "title": "The Staircase",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 5,
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 21,
+          "title": "Adolescence",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 24,
+          "title": "The Night Of",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 35,
+          "title": "Boomtown",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 38,
+          "title": "The Wire",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 39,
+          "title": "Murder One",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 41,
+          "title": "The Americans",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 48,
+          "title": "The Shield",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 58,
+          "title": "Sherlock",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 59,
+          "title": "The Responder",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 79,
+          "title": "Happy Valley",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 86,
+          "title": "Breaking Bad",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 99,
+          "title": "Justified",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        },
+        {
+          "doc_id": 101,
+          "title": "Line of Duty",
+          "relevance_reason": "Thriller/crime, 1-3 seasons, metascore >= 75, suspense/investigation"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 24,
+      "query": "Classic prestige television from 1995-2010 with metascore 85+, representing the 'Golden Age' of TV drama and comedy",
+      "relevant_docs": [
+        {
+          "doc_id": 5,
+          "title": "Homicide: Life on the Street",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 6,
+          "title": "The Office (UK)",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 7,
+          "title": "The Larry Sanders Show",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 9,
+          "title": "The Sopranos",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 10,
+          "title": "Samurai Jack",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 16,
+          "title": "My So-Called Life",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 19,
+          "title": "Borgen",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 25,
+          "title": "The Corner",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 30,
+          "title": "Battlestar Galactica (2003)",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 35,
+          "title": "Boomtown",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 38,
+          "title": "The Wire",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 39,
+          "title": "Murder One",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 48,
+          "title": "The Shield",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 49,
+          "title": "Bleak House",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        },
+        {
+          "doc_id": 50,
+          "title": "Everybody Hates Chris",
+          "relevance_reason": "1995-2010, metascore >= 85, Golden Age prestige TV"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 25,
+      "query": "Adventure or fantasy series with metascore 76+, featuring epic quests, magical worlds or heroic journeys",
+      "relevant_docs": [
+        {
+          "doc_id": 10,
+          "title": "Samurai Jack",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 14,
+          "title": "The Underground Railroad",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 27,
+          "title": "Genndy Tartakovsky's Primal",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 30,
+          "title": "Battlestar Galactica (2003)",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 42,
+          "title": "The Returned",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 45,
+          "title": "Fraggle Rock: Back to the Rock",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 73,
+          "title": "The Baby-Sitters Club (2020)",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 89,
+          "title": "Game of Thrones",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 93,
+          "title": "The Pacific",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 111,
+          "title": "Undone",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 115,
+          "title": "Arcane",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 127,
+          "title": "Pushing Daisies",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 134,
+          "title": "Buffy the Vampire Slayer",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 139,
+          "title": "I'm A Virgo",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        },
+        {
+          "doc_id": 142,
+          "title": "Shogun (2024)",
+          "relevance_reason": "Adventure/fantasy, metascore >= 76, epic/quest narrative"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 26,
+      "query": "Music-focused series or documentaries with metascore 70+, exploring musicians, performances or musical culture",
+      "relevant_docs": [
+        {
+          "doc_id": 11,
+          "title": "Atlanta",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 12,
+          "title": "Homecoming: A Film by Beyoncé",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 33,
+          "title": "Bo Burnham: Inside",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 45,
+          "title": "Fraggle Rock: Back to the Rock",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 50,
+          "title": "Everybody Hates Chris",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 67,
+          "title": "Springsteen on Broadway",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 77,
+          "title": "John Mulaney & The Sack Lunch Bunch",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 125,
+          "title": "The Beatles: Get Back",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 127,
+          "title": "Pushing Daisies",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 131,
+          "title": "Six by Sondheim",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 132,
+          "title": "The Beatles Anthology",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 138,
+          "title": "McCartney 3,2,1",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 141,
+          "title": "Treme",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 150,
+          "title": "Wu-Tang Clan: Of Mics and Men",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        },
+        {
+          "doc_id": 162,
+          "title": "Elvis Presley: The Searcher",
+          "relevance_reason": "Music/musical theme, metascore >= 70, musicians/performances"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 27,
+      "query": "Sports-themed series or documentaries with metascore 75+, covering athletics, competition or athlete stories",
+      "relevant_docs": [
+        {
+          "doc_id": 8,
+          "title": "O.J.: Made in America",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 29,
+          "title": "The Last Dance",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 36,
+          "title": "Last Chance U: Basketball",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 62,
+          "title": "Muhammad Ali",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 151,
+          "title": "What's My Name: Muhammad Ali",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 184,
+          "title": "Sports Night",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 230,
+          "title": "Brockmire",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 231,
+          "title": "Friday Night Lights",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 239,
+          "title": "Survivor's Remorse",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 260,
+          "title": "GLOW",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 301,
+          "title": "Cheer (2020)",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 319,
+          "title": "Bill Russell: Legend",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 396,
+          "title": "Swagger",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 422,
+          "title": "Lights Out",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        },
+        {
+          "doc_id": 438,
+          "title": "Last Chance U",
+          "relevance_reason": "Sports theme, metascore >= 75, athletics/competition/athletes"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 28,
+      "query": "TV-PG rated series with 3-6 seasons, metascore 75+, offering quality entertainment for family audiences",
+      "relevant_docs": [
+        {
+          "doc_id": 50,
+          "title": "Everybody Hates Chris",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 119,
+          "title": "Prehistoric Planet",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 127,
+          "title": "Pushing Daisies",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 197,
+          "title": "The Kids in the Hall",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 211,
+          "title": "Abbott Elementary",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 225,
+          "title": "Northern Exposure",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 254,
+          "title": "The Wonder Years",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 274,
+          "title": "One Day at a Time (2017)",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 280,
+          "title": "The Good Place",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 302,
+          "title": "Jane the Virgin",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 305,
+          "title": "Central Park",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 317,
+          "title": "Lemony Snicket's A Series of Unfortunate Events (2017)",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 344,
+          "title": "Star Wars: Visions",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 361,
+          "title": "My Adventures with Superman",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        },
+        {
+          "doc_id": 371,
+          "title": "Dr. Katz, Professional Therapist",
+          "relevance_reason": "TV-PG rating, 3-6 seasons, metascore >= 75, family-friendly"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 29,
+      "query": "TV-14 series with 3-4 seasons, metascore 80+, balancing mature themes with age-appropriate content",
+      "relevant_docs": [
+        {
+          "doc_id": 19,
+          "title": "Borgen",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 30,
+          "title": "Battlestar Galactica (2003)",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 57,
+          "title": "Rectify",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 58,
+          "title": "Sherlock",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 71,
+          "title": "Mr. Show with Bob and David",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 74,
+          "title": "Felicity",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 108,
+          "title": "American Crime",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 200,
+          "title": "Evil",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 229,
+          "title": "Surviving R. Kelly",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 237,
+          "title": "X-Men '97",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 255,
+          "title": "At Home with Amy Sedaris",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 298,
+          "title": "Mike Judge's Beavis and Butt-Head",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 304,
+          "title": "Time",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 310,
+          "title": "Heartstopper",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        },
+        {
+          "doc_id": 318,
+          "title": "Never Have I Ever",
+          "relevance_reason": "TV-14 rating, 3-4 seasons, metascore >= 80, balanced maturity"
+        }
+      ],
+      "num_relevant": 15
+    },
+    {
+      "query_id": 30,
+      "query": "Elite documentary limited series from 2015-2022 with metascore 88+, offering deep dives into important subjects",
+      "relevant_docs": [
+        {
+          "doc_id": 0,
+          "title": "Planet Earth: Blue Planet II",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 1,
+          "title": "America to Me",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 2,
+          "title": "Planet Earth II",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 4,
+          "title": "The U.S. and the Holocaust",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 8,
+          "title": "O.J.: Made in America",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 12,
+          "title": "Homecoming: A Film by Beyoncé",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 20,
+          "title": "Frozen Planet",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 22,
+          "title": "The Zen Diaries of Garry Shandling",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 28,
+          "title": "The Vietnam War",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 29,
+          "title": "The Last Dance",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 52,
+          "title": "The Roosevelts: An Intimate History",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 55,
+          "title": "Mind Over Murder",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 62,
+          "title": "Muhammad Ali",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 125,
+          "title": "The Beatles: Get Back",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        },
+        {
+          "doc_id": 138,
+          "title": "McCartney 3,2,1",
+          "relevance_reason": "Documentary, 2015-2022, metascore >= 88, in-depth exploration"
+        }
+      ],
+      "num_relevant": 15
+    }
+  ]
+}
