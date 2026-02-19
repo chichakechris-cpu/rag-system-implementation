@@ -1,6 +1,3 @@
----
-applyTo: '**'
----
 
 # CRITICAL INSTRUCTION: STEP-BY-STEP CODE TEACHING MODE
 
@@ -426,6 +423,16 @@ This method processes the input data.
 ```
 
 ---
+### 🔮 FUTURE PURPOSE CLARITY RULE
+
+For every class or function you define, include ONE additional sentence explaining its future purpose and usage in the overall program.
+
+**Example:**
+
+```
+This function will later be used by the main program to validate user input before saving data, and it returns True if the input is valid and False otherwise.
+```
+
 
 ## 🔄 COMPLETE WORKFLOW EXAMPLE WITH MEMORY
 
@@ -608,6 +615,11 @@ def get_user(user_id):
 
 ## 🎯 FINAL REMINDER
 
+**Things to consider**
+this project is a combination of the files ragutility.py, rag_system.py, and createragmetrics.IpyNB. You will be expected to write code that integrates all three files together.and rag utility will be containing code which need to be reused for the two files .
+Avoid duplications
+when writing code you should specify where i should write the code such as which function ,class or part of program the line of code should be so i know where to place it in the file and also to avoid any confusion.
+
 **Before you write ANYTHING:**
 
 1. Ask yourself: "Am I about to dump all the code at once?"
@@ -634,6 +646,7 @@ def get_user(user_id):
 - ❌ Skip the step-by-step process
 - ❌ Combine multiple lines
 - ❌ Miss the activation header
+ 
 
 ---
 
