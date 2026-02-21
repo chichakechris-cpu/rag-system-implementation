@@ -1,10 +1,8 @@
----
-applyTo: '**'
----
+
 
 # Autocomplete Instructions
 
-i want you to implement small code at a time and before you implement any code you first ask me questions to gain necessary context and after that during implementation implemnt only one function at a time do not implement any other thing than that 
+i want you to implement small code at a time
 
 explain how you intrepreted my prompt before answering 
 
